@@ -51,7 +51,7 @@ footer{text-align:center;color:#8a7a68;font-size:12px;padding:20px}
   <h1>接客マニュアル</h1>
 </header>
 <nav>
-  <a href="#news">伝達事項</a><a href="#s1">身だしなみ</a><a href="#s2">手洗い</a><a href="#s3">あいさつ</a><a href="#s4">電話対応</a><a href="#s5">予約対応</a><a href="#r1">パンの工程</a><a href="#r2">パン生地</a>
+  <a href="#news">伝達事項</a><a href="#fuku" data-expire="2027-01-10">福袋</a><a href="#s1">身だしなみ</a><a href="#s2">手洗い</a><a href="#s3">あいさつ</a><a href="#s4">電話対応</a><a href="#s5">予約対応</a><a href="#r1">パンの工程</a><a href="#r2">パン生地</a>
 </nav>
 <main>
 
@@ -74,6 +74,44 @@ footer{text-align:center;color:#8a7a68;font-size:12px;padding:20px}
   <ul>
     <li>ノロウイルスの消毒には、適切な濃度の次亜塩素酸ナトリウムを使います。</li>
   </ul>
+</section>
+
+<section id="fuku" data-expire="2027-01-10">
+  <h2>福袋 作成マニュアル</h2>
+  <p class="topic">各店舗共通（期間限定の掲載）</p>
+  <h3>■ 福袋の内容（1袋分）</h3>
+  <table>
+    <tr><th>価格</th><td>税込 2,500円</td></tr>
+    <tr><th>袋</th><td>ピンクの紙袋（大）</td></tr>
+    <tr><th>パン 8品<br>（各1個）</th><td>
+      <ul>
+        <li>アップルパイ</li>
+        <li>東大阪ラグカレー</li>
+        <li>クリームチーズ</li>
+        <li>マドレーヌ</li>
+        <li>あん巻き食パン</li>
+        <li>ポパイの食卓ロール</li>
+        <li>糀姫（5枚切り）</li>
+        <li>もっちり明太子</li>
+      </ul></td></tr>
+    <tr><th>ドリンク</th><td>順造選ジュース 1本</td></tr>
+    <tr><th>お年玉金券</th><td>500円 × 2枚（2枚セットした袋）</td></tr>
+  </table>
+  <p>利用できる店舗：桃谷本店・今里店・八戸ノ里店・四天王寺店</p>
+  <h3>■ ポップの記入</h3>
+  <p>送られてくるポップに、各店で次の3つをマジックで記入してください。</p>
+  <ul>
+    <li>販売日</li>
+    <li>販売開始時間</li>
+    <li>限定数</li>
+  </ul>
+  <h3>■ 袋詰めの手順</h3>
+  <div class="note"><b>金券の入れ忘れに特に注意！</b>1袋ごとに、金券の袋（500円×2枚）が入っていることを必ず確認してください。</div>
+  <ol class="steps">
+    <li>事前に、ピンクの紙袋（大）にドリンクを1本ずつセッティングする</li>
+    <li>発注したパンを確認しながら、8品を1個ずつ入れる</li>
+    <li>金券が2枚セットされた袋を確認しながら、中に入れる</li>
+  </ol>
 </section>
 
 <section id="s1">
@@ -267,5 +305,16 @@ footer{text-align:center;color:#8a7a68;font-size:12px;padding:20px}
 
 </main>
 <footer>鳴門屋製パン株式会社　スタッフ向け</footer>
+<script>
+/* 期間限定の掲載：data-expire の日付（日本時間）の翌日0時を過ぎると自動で非表示 */
+(function(){
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+  var y=now.getFullYear(),m=('0'+(now.getMonth()+1)).slice(-2),d=('0'+now.getDate()).slice(-2);
+  var today=y+'-'+m+'-'+d;
+  document.querySelectorAll('[data-expire]').forEach(function(el){
+    if(today>el.getAttribute('data-expire')){el.parentNode.removeChild(el);}
+  });
+})();
+</script>
 </body>
 </html>
